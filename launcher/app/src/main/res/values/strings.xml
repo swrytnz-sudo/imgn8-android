@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">IMGN8</string>
+    <string name="search_apps">Search apps</string>
+    <string name="app_drawer_title">Apps</string>
+    <string name="close">Done</string>
+    <string name="no_apps_available">No launchable apps found.</string>
+    <string name="no_apps_match">No matching apps.</string>
+    <string name="app_launch_unavailable">%1$s is no longer available.</string>
+    <string name="app_launch_blocked">Android could not open %1$s.</string>
+</resources>

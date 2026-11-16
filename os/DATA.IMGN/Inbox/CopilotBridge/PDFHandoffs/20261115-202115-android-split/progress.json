@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "handoffId": "20261115-202115-android-split",
+  "created": "2026-11-15",
+  "project": "IMGN8N Android launcher",
+  "currentMilestone": "Compose launcher MVP built and installed; product design choices remain open",
+  "deviceRunApproved": false,
+  "defaultHomeChangeApproved": false,
+  "forwardOwner": "Asus + Copilot",
+  "forwardTasks": [1, 2, 3, 4, 5],
+  "reverseOwner": "Second AI agent via Revel Tab 2",
+  "reverseTaskOrder": [10, 9, 8, 7, 6],
+  "midpointGate": "Task 6 waits for owner-approved task 4 scope and task 5 interface, files, and acceptance criteria.",
+  "tasks": [
+    { "id": 1, "status": "done", "title": "Record baseline and boundaries" },
+    { "id": 2, "status": "pending", "title": "Choose first user and phone job" },
+    { "id": 3, "status": "pending", "title": "Define character and interaction flow" },
+    { "id": 4, "status": "pending", "title": "Freeze first vertical slice" },
+    { "id": 5, "status": "blocked", "title": "Build Asus-owned half", "blockedBy": [4] },
+    { "id": 6, "status": "blocked", "title": "Build Revel AI-owned half", "blockedBy": [4, 5] },
+    { "id": 7, "status": "ready", "title": "Review usability and accessibility" },
+    { "id": 8, "status": "ready", "title": "Draft regression/device test matrix" },
+    { "id": 9, "status": "ready", "title": "Record risks and current gaps" },
+    { "id": 10, "status": "ready", "title": "Draft release-readiness checklist" }
+  ]
+}

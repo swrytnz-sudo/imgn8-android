@@ -1,0 +1,33 @@
+# Keep the preserved Windows implementation out of this Android repository.
+/os/*
+!/os/IMGN8N/
+/os/IMGN8N/*
+!/os/IMGN8N/00_ADMIN/
+/os/IMGN8N/00_ADMIN/*
+!/os/IMGN8N/00_ADMIN/Roadmaps/
+/os/IMGN8N/00_ADMIN/Roadmaps/*
+!/os/IMGN8N/00_ADMIN/Roadmaps/IMGN8N_Android_Launcher_Roadmap_v1.0.md
+!/os/IMGN8N/00_ADMIN/Roadmaps/IMGN8N_Android_Development_Schedule_v1.1.md
+
+# Include only the reviewed PDF handoff packet.
+!/os/DATA.IMGN/
+/os/DATA.IMGN/*
+!/os/DATA.IMGN/Inbox/
+/os/DATA.IMGN/Inbox/*
+!/os/DATA.IMGN/Inbox/CopilotBridge/
+/os/DATA.IMGN/Inbox/CopilotBridge/*
+!/os/DATA.IMGN/Inbox/CopilotBridge/PDFHandoffs/
+/os/DATA.IMGN/Inbox/CopilotBridge/PDFHandoffs/*
+!/os/DATA.IMGN/Inbox/CopilotBridge/PDFHandoffs/20261115-202115-android-split/
+/os/DATA.IMGN/Inbox/CopilotBridge/PDFHandoffs/20261115-202115-android-split/*
+!/os/DATA.IMGN/Inbox/CopilotBridge/PDFHandoffs/20261115-202115-android-split/HANDOFF.md
+!/os/DATA.IMGN/Inbox/CopilotBridge/PDFHandoffs/20261115-202115-android-split/IMGN8N_Android_Reverse_Split_Handoff.pdf
+!/os/DATA.IMGN/Inbox/CopilotBridge/PDFHandoffs/20261115-202115-android-split/progress.json
+
+# Exclude local Android configuration and generated output.
+/launcher/local.properties
+/launcher/.gradle/
+/launcher/.kotlin/
+/launcher/.idea/
+/launcher/build/
+/launcher/**/build/
