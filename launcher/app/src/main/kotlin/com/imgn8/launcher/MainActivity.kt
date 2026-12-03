@@ -12,23 +12,42 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.lifecycleScope
+import com.imgn8.launcher.data.LauncherPreferences
+import com.imgn8.launcher.data.PreferencesRepository
 import com.imgn8.launcher.ui.main.LauncherScreen
 import com.imgn8.launcher.ui.theme.IMGN8Theme
 import java.util.Locale
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
   private var apps by mutableStateOf(emptyList<LaunchableApp>())
+  private var preferences by mutableStateOf(LauncherPreferences())
+  private lateinit var preferencesRepository: PreferencesRepository
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
 
+    preferencesRepository = PreferencesRepository(this)
+
     enableEdgeToEdge()
     setContent {
-      IMGN8Theme {
+      IMGN8Theme(
+        darkTheme = preferences.themeMode.asDarkTheme(),
+        dynamicColor = true,
+      ) {
         LauncherScreen(
           apps = apps,
           onLaunchApp = ::launchApp,
+          themeMode = preferences.themeMode,
+          onThemeModeChange = ::updateThemeMode,
         )
+      }
+    }
+
+    lifecycleScope.launch {
+      preferencesRepository.launcherPreferences.collect { prefs ->
+        preferences = prefs
       }
     }
   }
@@ -79,4 +98,19 @@ class MainActivity : ComponentActivity() {
         .show()
     }
   }
+
+  private fun updateThemeMode(mode: com.imgn8.launcher.data.ThemeMode) {
+    lifecycleScope.launch {
+      preferencesRepository.updateThemeMode(mode)
+    }
+  }
 }
+
+private fun com.imgn8.launcher.data.ThemeMode.asDarkTheme(): Boolean =
+  when (this) {
+    com.imgn8.launcher.data.ThemeMode.LIGHT -> false
+    com.imgn8.launcher.data.ThemeMode.DARK -> true
+    com.imgn8.launcher.data.ThemeMode.SYSTEM ->
+      androidx.compose.foundation.isSystemInDarkTheme()
+  }
+

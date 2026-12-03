@@ -36,11 +36,14 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.imgn8.launcher.LaunchableApp
 import com.imgn8.launcher.R
+import com.imgn8.launcher.data.ThemeMode
 
 @Composable
 fun LauncherScreen(
   apps: List<LaunchableApp>,
   onLaunchApp: (LaunchableApp) -> Unit,
+  themeMode: ThemeMode = ThemeMode.SYSTEM,
+  onThemeModeChange: (ThemeMode) -> Unit = {},
   modifier: Modifier = Modifier,
 ) {
   var appDrawerOpen by rememberSaveable { mutableStateOf(false) }
@@ -60,21 +63,61 @@ fun LauncherScreen(
         },
       )
     } else {
-      HomeCanvas(onOpenApps = { appDrawerOpen = true })
+      HomeCanvas(
+        themeMode = themeMode,
+        onThemeModeChange = onThemeModeChange,
+        onOpenApps = { appDrawerOpen = true },
+      )
     }
   }
 }
 
 @Composable
-private fun HomeCanvas(onOpenApps: () -> Unit) {
+private fun HomeCanvas(
+  themeMode: ThemeMode = ThemeMode.SYSTEM,
+  onThemeModeChange: (ThemeMode) -> Unit = {},
+  onOpenApps: () -> Unit,
+) {
   Box(
     modifier = Modifier.fillMaxSize().safeDrawingPadding().padding(24.dp),
   ) {
-    Text(
-      text = stringResource(R.string.app_name),
-      modifier = Modifier.align(Alignment.TopCenter).padding(top = 24.dp),
-      style = MaterialTheme.typography.headlineSmall,
-    )
+    Column(
+      modifier = Modifier.fillMaxWidth(),
+      horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+      Text(
+        text = stringResource(R.string.app_name),
+        modifier = Modifier.padding(top = 24.dp),
+        style = MaterialTheme.typography.headlineSmall,
+      )
+
+      Spacer(modifier = Modifier.height(16.dp))
+
+      Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+      ) {
+        Text(
+          text = "Theme: ${themeMode.name}",
+          style = MaterialTheme.typography.labelSmall,
+        )
+        Spacer(modifier = Modifier.weight(1f))
+        TextButton(
+          onClick = {
+            val nextMode =
+              when (themeMode) {
+                ThemeMode.LIGHT -> ThemeMode.DARK
+                ThemeMode.DARK -> ThemeMode.SYSTEM
+                ThemeMode.SYSTEM -> ThemeMode.LIGHT
+              }
+            onThemeModeChange(nextMode)
+          },
+        ) {
+          Text("Change")
+        }
+      }
+    }
+
     Button(
       onClick = onOpenApps,
       modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth(),
