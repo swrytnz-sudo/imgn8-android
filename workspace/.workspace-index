@@ -1,0 +1,77 @@
+# IMGN8N Workspace Index
+# Quick reference for all workspace resources
+
+## 🎯 START HERE
+1. workspace/README.md - Workspace overview and workflow
+2. workspace/TOOL_GUIDES.md - Integration guides for Copilot, Krita, ChatGPT
+3. workspace/SETUP_COMPLETE.md - Setup verification and quick start
+
+## 📂 WORKING FOLDERS
+- projects/     - Copilot code, tasks, features
+- designs/      - Krita .kra files, UI mockups
+- prompts/      - ChatGPT conversations, templates
+- outputs/      - Final deliverables, exports
+- reference/    - Research, inspiration
+- archive/      - Completed work, historical
+
+## 🔗 MAIN PROJECT
+- /home/useurimgn8n/IMGN8N/docs/IMPLEMENTATION_AUDIT.md
+- /home/useurimgn8n/IMGN8N/docs/PLAN_MAPPING.md
+- /home/useurimgn8n/IMGN8N/launcher/ - Android source code
+
+## 💾 BACKUPS
+- Primary:  /home/useurimgn8n/IMGN8N/workspace/
+- 1TB Copy: /media/useurimgn8n/1TB/workspace/
+
+## 🖥️ SHORTCUTS
+- Desktop: /home/useurimgn8n/Desktop/IMGN8N-Workspace.desktop
+- Apps: /home/useurimgn8n/.local/share/applications/imgn8n-workspace.desktop
+
+## ⚡ QUICK COMMANDS
+# Open workspace in file manager
+nautilus /home/useurimgn8n/IMGN8N/workspace
+
+# Sync to 1TB
+cp -r /home/useurimgn8n/IMGN8N/workspace/* /media/useurimgn8n/1TB/workspace/
+
+# Open in VS Code
+code /home/useurimgn8n/IMGN8N
+
+# View current implementation
+cat /home/useurimgn8n/IMGN8N/docs/IMPLEMENTATION_AUDIT.md
+
+## 📝 FILE STRUCTURE
+workspace/
+├── README.md                 # Workspace overview
+├── TOOL_GUIDES.md           # Tool-specific guides
+├── SETUP_COMPLETE.md        # Setup summary
+├── .workspace-index         # This file
+├── projects/                # Active work
+├── designs/                 # Krita files
+├── prompts/                 # ChatGPT conversations
+├── outputs/                 # Deliverables
+├── reference/               # Research
+└── archive/                 # Completed phases
+
+## 🎯 CURRENT PHASE
+Phase 1: ✅ COMPLETE
+  - Theme persistence (DataStore)
+  - Documentation foundation
+  - Unit tests
+  
+Phase 2: ⏳ AWAITING (Owner decisions)
+  - Profile picker
+  - User preferences
+  - Cloud sync
+
+Phase 3: 📋 PLANNED
+  - App favorites
+  - Settings
+  - Accessibility
+
+## 📞 CONTACTS
+- Project: IMGN8N (Android launcher)
+- Owner: Awaiting approval decisions
+- Setup: Copilot SDK
+- Last Updated: 2026-12-02
+
