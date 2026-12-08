@@ -1,7 +1,7 @@
 # IMGN8N Android Launcher Implementation Audit
 
-**Date:** 2026-12-02  
-**Status:** Phase 1 - Foundation & Documentation  
+**Date:** 2026-12-08
+**Status:** Current source audit; build and device verification pending
 **Related:** [Master Dossier](../IMGN8N_Plan_Archive.md), [Roadmap](os/IMGN8N/00_ADMIN/Roadmaps/IMGN8N_Android_Launcher_Roadmap_v1.0.md)
 
 ## Mission Alignment
@@ -16,12 +16,13 @@ IMGN8N is a cloud-connected Android launcher focused on device freedom, customiz
 ### ✓ Completed (Baseline)
 - **Build system:** Gradle + Kotlin + Jetpack Compose configured for Android 36 (API level)
 - **Minimum SDK:** 26 (Android 8.0); Target: 36
-- **Home screen:** Sparse Compose canvas with app title and search button
+- **Home screen:** Compose canvas with app title, theme control, and cube assistant
 - **App drawer:** Searchable lazy list of installed apps filtered by label
 - **App launch:** Intent-based launch with error handling (unavailable/blocked feedback)
-- **UI framework:** Material Design 3 with theme support (light/dark, dynamic color on Android 12+)
-- **Testing:** Unit tests (AppSearchTest) and instrumentation tests (MainScreenTest) pass
-- **Installation:** Debug APK installed on target Moto device (not set as default Home)
+- **Theme preferences:** LIGHT/DARK/SYSTEM modes are persisted locally with Preferences DataStore
+- **UI framework:** Material Design 3 with light/dark theme support and dynamic color on Android 12+
+- **Tests:** Search, preference-model, and UI test sources are present; current-source test results are unverified
+- **Device verification:** A prior build was tested on the Moto; that does not verify the current source
 
 ### ⏳ Pending Product Decisions
 1. **First user profile** — Creator, Student, Gamer, Entrepreneur, Parent, or Minimalist
@@ -108,30 +109,25 @@ os/DATA.IMGN/Inbox/CopilotBridge/ # Handoff packets (preserved)
 - No app pinning, favorites, or custom ordering
 - No settings panel (beyond system theme)
 - No integration with Google Play, microG, or alternative app sources
-- No data persistence (settings, theme preference, app list order not saved)
+- Theme mode is persisted locally; app list order and favorites are not persisted
 
 ### Security & Privacy
-- No local data storage abstraction; app list lives only in memory
+- Only theme preferences currently use local storage; the app list lives in memory
 - No authentication or encryption; not multi-user aware
 - No privacy boundaries or permission auditing
 - Cloud sync and account system not yet designed
 
-## Next Phase: Theme Persistence & Identity
+## Next Steps: Verify Foundation, Then Product-Gated Identity
 
-### Task 1 — Persistent Theme & Launcher State
-**Goal:** Save user theme preference and restore on app launch  
-**Scope:**
-- Add `ThemePreferences` data class using Kotlin serialization or Protocol Buffers
-- Implement SharedPreferences or DataStore-based persistence layer
-- Add "Theme" button to home canvas (cycle: Light → Dark → System)
-- Persist selection and restore on cold start
-- Add unit test for preference save/load
+### Task 1 — Verify Current Source
+Theme persistence is implemented in `LauncherPreferences` and `PreferencesRepository`, and the home screen exposes a three-mode theme control. The existing `LauncherPreferencesTest` checks model defaults and construction, but does not test DataStore save/restore.
 
-**Files to create/modify:**
-- `launcher/app/src/main/kotlin/com/imgn8/launcher/data/ThemePreferences.kt` (new)
-- `launcher/app/src/main/kotlin/com/imgn8/launcher/MainActivity.kt` (modify)
-- `launcher/app/src/main/kotlin/com/imgn8/launcher/ui/main/MainScreen.kt` (modify)
-- `launcher/app/src/test/kotlin/com/imgn8/launcher/data/ThemePreferencesTest.kt` (new)
+Before treating the foundation as verified:
+- Configure Java 17 and the Android SDK, then build and run the current unit tests
+- Add or run a repository-level test that verifies theme preference persistence
+- Verify the current app on the Moto only with owner approval; do not change the default Home app without explicit approval
+
+The current-source build and device verification were not complete according to `workspace/PROJECT_HANDOFF.md`.
 
 ### Task 2 — IMGN8N Identity Data Model
 **Goal:** Sketch the cloud identity structure without backend implementation  
@@ -144,12 +140,6 @@ os/DATA.IMGN/Inbox/CopilotBridge/ # Handoff packets (preserved)
 **Files to create:**
 - `launcher/app/src/main/kotlin/com/imgn8/launcher/data/IMGNIdentity.kt` (interface + placeholder)
 - `docs/design/CLOUD_IDENTITY.md` (specification)
-
-### Task 3 — Build & Test
-- Compile project with new code
-- Run unit tests (search + preferences)
-- Verify app launches and theme toggle works
-- Document any blockers or new questions
 
 ## Decision Points for Owner
 
@@ -182,4 +172,4 @@ Before broad feature work:
 
 ---
 
-**Next checkpoint:** Complete Phase 1 theme persistence; then wait for owner approval of product decisions before Task 6 (Revel AI implementation) begins.
+**Next checkpoint:** Verify the current launcher source and theme persistence. Keep identity and profile work gated on the owner product decisions listed above.
