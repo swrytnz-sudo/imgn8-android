@@ -18,6 +18,14 @@ class MainScreenTest {
   }
 
   @Test
+  fun cubeAssistantOpensAppSearch() {
+    composeTestRule.onNodeWithTag("cube-assistant").performClick()
+    composeTestRule.onNodeWithTag("app-search").assertExists()
+    composeTestRule.onNodeWithText("Done").performClick()
+    composeTestRule.onNodeWithTag("cube-assistant").assertExists()
+  }
+
+  @Test
   fun appSearchFindsAndroidSettings() {
     composeTestRule.onNodeWithText("Search apps").performClick()
     composeTestRule.onNodeWithTag("app-search").performTextInput("Settings")

@@ -1,6 +1,7 @@
 <resources>
     <string name="app_name">IMGN8</string>
     <string name="search_apps">Search apps</string>
+    <string name="assistant_find_apps">Assistant: find an app</string>
     <string name="app_drawer_title">Apps</string>
     <string name="close">Done</string>
     <string name="no_apps_available">No launchable apps found.</string>

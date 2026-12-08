@@ -31,3 +31,7 @@
 /launcher/.idea/
 /launcher/build/
 /launcher/**/build/
+
+# Local Python bytecode.
+__pycache__/
+*.py[cod]

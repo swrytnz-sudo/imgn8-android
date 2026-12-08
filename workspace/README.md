@@ -25,6 +25,7 @@ Krita files, UI mockups, visual assets
 - Design system documentation
 - Color palettes, typography guides
 - Wireframes and prototypes
+- [Design actions and change history](designs/DESIGN_ACTIONS.md)
 
 ### **prompts/**
 ChatGPT conversations, prompt templates, ideation notes
@@ -92,6 +93,7 @@ Completed work, previous phases, historical context
 
 ## Quick Links
 
+- [Weekly schedule](WEEKLY_SCHEDULE.md)
 - **Main Project:** `/home/useurimgn8n/IMGN8N/`
 - **Documentation:** `/home/useurimgn8n/IMGN8N/docs/`
 - **Launcher Code:** `/home/useurimgn8n/IMGN8N/launcher/`

@@ -22,15 +22,21 @@ For now, limit investigation and initial work to the minimum Android app and lau
 
 Before implementation scope or launch estimates are treated as commitments, return to the product-design and feature-selection table with the owner. Define the intended audience, core phone jobs, visual design, and which expected launcher basics are essential for the first release. The experience should be understandable to children from about fourth grade through adults: use familiar patterns, plain labels, clear feedback, and avoid requiring technical knowledge. Validate those choices with people in the intended age range.
 
+**Owner's engineering principle:** IMGN8N should combine impressive engineering with a user-friendly experience. Sophisticated capabilities should remain approachable and easy to use.
+
 Because users already know and trust their phone's existing launcher, evaluate the proposed experience against familiar Android launcher behavior. Decide what must feel immediately familiar, what IMGN8N improves, and what should not be changed. Do not equate feature count with competitiveness or assume that a minimal app-list screen is the agreed MVP.
 
 The owner recalls an early Windows launcher experience as fun and customizable, but somewhat technical and complicated. Treat that memory as inspiration to explore—not a requirement to copy a specific product. Design for playful personalization with clear defaults, plain-language controls, and a simple path back when users experiment.
 
 **Non-negotiable product requirement:** IMGN8N remains character-driven in its Android form. The character's look, personality, and how it helps people navigate or understand features are design questions; whether the experience is character-driven is not.
 
+### First prototype direction
+
+The owner selected the Moto as the first test device and finding and launching apps as the first everyday task. The initial prototype scope is app search and launching, theme choice, and a basic character presence. The character is a Rubik's-cube-inspired cube, with one side serving as an assistant that helps the user. For the first version, tapping it offers a helpful prompt or search shortcut. Its detailed appearance and interactions remain to be designed.
+
 ## Initial outcome
 
-Deliver a usable IMGN8N Home experience on an owner-selected Android phone. A first-time user should be able to set the app as the Home launcher, see and launch installed apps, and complete one owner-selected everyday phone workflow. The first workflow, visual design, target Android version, and supported device range remain open decisions.
+Deliver a usable IMGN8N Home experience on the selected Moto phone. A first-time user should be able to set the app as the Home launcher, see and launch installed apps, and find an app using search. The visual design, target Android version, and supported device range remain open decisions.
 
 ### Candidate areas for design review
 
@@ -66,8 +72,8 @@ The prior 3-6 month estimate assumed a deliberately narrow launcher MVP and shou
 
 ## Open decisions before implementation
 
-- Which Android phone and minimum Android version are the first target?
-- Who is the first intended user, and what phone task should IMGN8N improve?
+- What minimum Android version should be supported on the selected Moto?
+- Who is the first intended user for the app-search workflow?
 - Which familiar launcher behaviors must be present for users to feel at home, and which features should make IMGN8N meaningfully better?
 - Which words, visual choices, and interactions will be understandable to children from about fourth grade through adults?
 - Which launcher features are essential for the first release, and which should wait?

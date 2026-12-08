@@ -1,6 +1,7 @@
 package com.imgn8.launcher.ui.main
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardOptions
@@ -30,8 +32,15 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.imgn8.launcher.LaunchableApp
@@ -118,12 +127,70 @@ private fun HomeCanvas(
       }
     }
 
+    val assistantDescription = stringResource(R.string.assistant_find_apps)
+    Surface(
+      onClick = onOpenApps,
+      modifier =
+        Modifier.align(Alignment.Center)
+          .testTag("cube-assistant")
+          .semantics {
+            contentDescription = assistantDescription
+            role = Role.Button
+          },
+      shape = MaterialTheme.shapes.large,
+      color = MaterialTheme.colorScheme.surfaceVariant,
+    ) {
+      Column(
+        modifier = Modifier.padding(16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+      ) {
+        AssistantCube()
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(stringResource(R.string.assistant_find_apps))
+      }
+    }
+
     Button(
       onClick = onOpenApps,
       modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth(),
     ) {
       Text(stringResource(R.string.search_apps))
     }
+  }
+}
+
+@Composable
+private fun AssistantCube() {
+  val topColor = MaterialTheme.colorScheme.primary
+  val leftColor = MaterialTheme.colorScheme.secondary
+  val rightColor = MaterialTheme.colorScheme.tertiary
+  val lineColor = MaterialTheme.colorScheme.surface
+  Canvas(modifier = Modifier.size(120.dp)) {
+    val unit = size.width
+
+    fun face(origin: Offset, u: Offset, v: Offset, color: Color) {
+      val path = Path().apply {
+        moveTo(origin.x, origin.y)
+        lineTo((origin + u).x, (origin + u).y)
+        lineTo((origin + u + v).x, (origin + u + v).y)
+        lineTo((origin + v).x, (origin + v).y)
+        close()
+      }
+      drawPath(path, color)
+      for (i in 1..2) {
+        val fraction = i / 3f
+        drawLine(lineColor, origin + u * fraction, origin + u * fraction + v, 2.dp.toPx())
+        drawLine(lineColor, origin + v * fraction, origin + v * fraction + u, 2.dp.toPx())
+      }
+    }
+
+    val top = Offset(unit * 0.5f, unit * 0.08f)
+    val left = Offset(-unit * 0.38f, unit * 0.20f)
+    val right = Offset(unit * 0.38f, unit * 0.20f)
+    val down = Offset(0f, unit * 0.44f)
+    face(top, left, right, topColor)
+    face(top + left, right, down, leftColor)
+    face(top + right, left, down, rightColor)
   }
 }
 

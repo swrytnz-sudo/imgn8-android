@@ -1,0 +1,24 @@
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #242135; background: #f3f1fa; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { background: #242039; color: white; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+header strong { font-size: 1.15rem; }
+#status { margin-left: 12px; font-size: .85rem; color: #ded8ff; }
+nav { display: flex; gap: 18px; }
+nav a { color: #f4efff; }
+main { max-width: 1200px; margin: auto; padding: 16px; }
+h1 { margin: 8px 0; font-size: 1.4rem; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 12px; }
+.review { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px; background: #e8e1ff; border-radius: 8px; }
+#ai-status { margin: 6px 0; }
+button, .upload { background: white; border: 1px solid #b6aecb; border-radius: 8px; padding: 10px 14px; font: inherit; color: inherit; cursor: pointer; min-height: 44px; }
+button.active { background: #5841b5; border-color: #5841b5; color: white; }
+button:disabled { opacity: .5; cursor: default; }
+input[type=color] { vertical-align: middle; width: 40px; height: 36px; border: 0; background: transparent; }
+input[type=file] { max-width: 100%; }
+.canvas-wrap { background: #fff; border: 1px solid #cdc6da; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 20px #21143015; }
+canvas { width: 100%; height: auto; display: block; touch-action: none; }
+video { display: block; width: min(100%, 720px); max-height: 65vh; background: #222; border-radius: 10px; }
+p { color: #504b60; }
+#camera-status { font-size: .9rem; }
+[hidden] { display: none !important; }

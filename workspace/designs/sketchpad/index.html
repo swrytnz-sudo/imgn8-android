@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IMGN8N Sketchpad</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div><strong>IMGN8N Sketchpad</strong> <span id="status" role="status">Connecting…</span></div>
+    <nav><a href="/">Editor</a><a href="/?view=camera">Moto camera</a><a href="/?view=display">Monitor</a></nav>
+  </header>
+  <main>
+    <section id="camera-view" hidden>
+      <h1>Moto camera</h1>
+      <p>Point the camera at your paper. Live preview is shared locally; capture saves a still image to the design.</p>
+      <video id="camera" autoplay playsinline muted></video>
+      <div class="toolbar">
+        <button id="start-camera">Start camera</button>
+        <button id="capture" disabled>Capture sketch</button>
+        <button id="stop-camera" disabled>Stop camera</button>
+      </div>
+      <label class="upload">Or choose a photo <input id="upload" type="file" accept="image/*"></label>
+    </section>
+    <section id="editor-view" hidden>
+      <div id="tools" class="toolbar">
+        <button data-tool="select" class="active">Move</button>
+        <button data-tool="pen">Draw</button>
+        <button data-tool="rect">Rectangle</button>
+        <button data-tool="ellipse">Oval</button>
+        <label>Color <input id="color" type="color" value="#5841b5"></label>
+        <button id="undo">Undo</button>
+        <button id="delete">Delete selected</button>
+        <button id="clear-background">Remove photo</button>
+        <button id="analyze">Suggest shapes with ChatGPT</button>
+      </div>
+      <div id="ai-review" class="review" hidden>
+        <strong>Review the dashed suggestions.</strong>
+        <span id="ai-summary"></span>
+        <button id="apply-suggestions">Add shapes</button>
+        <button id="discard-suggestions">Discard</button>
+      </div>
+      <p id="ai-status" role="status"></p>
+      <p id="help">Choose Draw or a shape, then drag. Choose Move to reposition an object.</p>
+      <div class="canvas-wrap"><canvas id="canvas" width="1000" height="700" aria-label="Sketchpad canvas"></canvas></div>
+      <p id="camera-status">No live camera. The captured sketch stays behind your editable marks.</p>
+    </section>
+  </main>
+</body>
+</html>

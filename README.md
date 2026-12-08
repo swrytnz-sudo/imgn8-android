@@ -22,6 +22,7 @@ Device tests and launching the app on the Moto require the owner's approval. Thi
 
 ## Planning
 
+- [Current project handoff and cross-device workflow](workspace/PROJECT_HANDOFF.md)
 - [Android launcher roadmap](os/IMGN8N/00_ADMIN/Roadmaps/IMGN8N_Android_Launcher_Roadmap_v1.0.md)
 - [Android development schedule](os/IMGN8N/00_ADMIN/Roadmaps/IMGN8N_Android_Development_Schedule_v1.1.md)
 - [Reverse-split handoff](os/DATA.IMGN/Inbox/CopilotBridge/PDFHandoffs/20261115-202115-android-split/HANDOFF.md)
